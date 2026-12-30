@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nhóm 1 - Tiện Ích & Công Cụ Nhanh</title>
+  <style>
+    :root{
+      --bg:#f4f5f9;--card:#fff;--text:#14161a;--muted:#667085;--line:#e2e6ee;--accent:#111827;--soft:#f8fafc;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{max-width:980px;margin:0 auto;padding:14px}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .logo{width:42px;height:42px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#fff}
+    h1{font-size:18px;margin:0}
+    .sub{font-size:12px;color:var(--muted)}
+    .search{width:240px;max-width:100%;height:36px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font:inherit}
+    .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+    .tab{
+      flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:999px;
+      padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer
+    }
+    .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .panel h2{margin:0 0 12px;font-size:16px}
+    .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+    input,select,textarea{
+      border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);padding:8px 12px;font:inherit
+    }
+    input,select{height:38px}
+    textarea{width:100%;min-height:110px;resize:vertical}
+    button{
+      height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);
+      padding:0 14px;font:inherit;font-weight:600;cursor:pointer
+    }
+    button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .out{
+      background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;
+      font-weight:600;white-space:pre-wrap;word-break:break-word
+    }
+    .qr-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+    .swatch{width:100%;height:74px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .preview-box{border:2px solid var(--accent);padding:18px;background:var(--soft);text-align:center;font-weight:600}
+    footer{
+      margin-top:24px;padding:14px 0 24px;border-top:1px solid var(--line);
+      display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:13px
+    }
+    footer a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none;font-weight:600}
+    footer img{width:22px;height:22px;border-radius:6px;object-fit:cover}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <img class="logo" src="./taoanhdep_net_anh_96034.jpg.png" alt="Logo" />
+        <div>
+          <h1>Tiện Ích & Công Cụ Nhanh</h1>
+          <div class="sub">Nhóm 1 (1–20) • Chạy offline 100%</div>
+        </div>
+      </div>
+      <input id="filterTool" class="search" placeholder="Lọc nhanh 1–20..." />
+    </div>
+
+    <div id="tabs" class="tabs"></div>
+    <div id="panel" class="panel"></div>
+
+    <footer>
+      <span>đọc truyện tranh hay tại</span>
+      <a href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
+        <img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4" />
+        <span>TTHN QD4</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const TOOLS = [
+      { id: 1, name: "1. Chia bill" },
+      { id: 2, name: "2. Giảm giá" },
+      { id: 3, name: "3. Đổi giờ" },
+      { id: 4, name: "4. % Lời/Lỗ" },
+      { id: 5, name: "5. Đếm ngày" },
+      { id: 6, name: "6. Bấm giờ" },
+      { id: 7, name: "7. Mật khẩu" },
+      { id: 8, name: "8. Đếm chữ" },
+      { id: 9, name: "9. Lọc dòng" },
+      { id: 10, name: "10. QR SVG" },
+      { id: 11, name: "11. Đổi mã chữ" },
+      { id: 12, name: "12. Tương phản" },
+      { id: 13, name: "13. DPI Ảnh" },
+      { id: 14, name: "14. Bo góc CSS" },
+      { id: 15, name: "15. Nước uống" },
+      { id: 16, name: "16. Múi giờ" },
+      { id: 17, name: "17. Giờ sạc" },
+      { id: 18, name: "18. Độ dài SEO" },
+      { id: 19, name: "19. Tên ngẫu nhiên" },
+      { id: 20, name: "20. Tỉ lệ pha" }
+    ];
+
+    const tabsEl = document.getElementById("tabs");
+    const panelEl = document.getElementById("panel");
+    const filterEl = document.getElementById("filterTool");
+    let activeId = 1;
+    let lapTimer = null;
+
+    const fmt = n => new Intl.NumberFormat("vi-VN").format(Math.round(n));
+
+    function renderTabs(){
+      const kw = filterEl.value.trim().toLowerCase();
+      const list = TOOLS.filter(t => !kw || t.name.toLowerCase().includes(kw));
+      tabsEl.innerHTML = list.map(t =>
+        `<button class="tab ${t.id===activeId?"active":""}" data-id="${t.id}">${t.name}</button>`
+      ).join("");
+      tabsEl.querySelectorAll(".tab").forEach(b => b.onclick = () => openTool(Number(b.dataset.id)));
+    }
+
+    function openTool(id){
+      if (lapTimer) { clearInterval(lapTimer); lapTimer = null; }
+      activeId = id;
+      renderTabs();
+      const h = (t, body) => { panelEl.innerHTML = `<h2>${t}</h2>${body}`; };
+
+      if (id === 1){
+        h("1. Chia bill + tiền boa", `<div class="row"><input id="a" type="number" placeholder="Tổng bill"><input id="b" type="number" placeholder="Boa %" value="0"><input id="c" type="number" placeholder="Số người" value="2"><button class="primary" id="go">Tính</button></div><div class="out" id="o">-</div>`);
+        go.onclick = () => { const tot = +a.value*(1+(+b.value||0)/100), n = Math.max(1,+c.value||1); o.textContent = `Tổng: ${fmt(tot)} • Mỗi người: ${fmt(tot/n)}`; };
+      } else if (id === 2){
+        h("2. Giảm giá chồng voucher + ship", `<div class="row"><input id="a" type="number" placeholder="Giá gốc"><input id="b" type="number" placeholder="Giảm %"><input id="c" type="number" placeholder="Voucher đ"><input id="d" type="number" placeholder="Ship đ"><button class="primary" id="go">Tính</button></div><div class="out" id="o">-</div>`);
+        go.onclick = () => { const after = Math.max(0, (+a.value*(1-(+b.value||0)/100)) - (+c.value||0)) + (+d.value||0); o.textContent = `Thành tiền: ${fmt(after)}đ`; };
+      } else if (id === 3){
+        h("3. Quy đổi thời gian", `<div class="row"><input id="s" type="number" placeholder="Nhập giây" value="3665"><button class="primary" id="go">Đổi</button></div><div class="out" id="o">-</div>`);
+        const calc = () => { const v = Math.max(0,+s.value||0); o.textContent = `${(v/60).toFixed(2)} phút • ${(v/3600).toFixed(3)} giờ • ${(v/86400).toFixed(4)} ngày`; };
+        go.onclick = calc; calc();
+      } else if (id === 4){
+        h("4. Phần trăm tăng/giảm & lời lỗ", `<div class="row"><input id="oldV" type="number" placeholder="Giá cũ/vốn"><input id="newV" type="number" placeholder="Giá mới/bán"><button class="primary" id="go">Tính</button></div><div class="out" id="o">-</div>`);
+        go.onclick = () => { const x=+oldV.value, y=+newV.value; if(!x) return; const diff=y-x; o.textContent = `Chênh: ${diff>=0?"+":""}${fmt(diff)} (${(diff/x*100).toFixed(2)}%)`; };
+      } else if (id === 5){
+        h("5. Đếm ngược ngày đặc biệt", `<div class="row"><input id="dt" type="date"><button class="primary" id="go">Tính</button></div><div class="out" id="o">Chọn ngày để đếm.</div>`);
+        go.onclick = () => { if(!dt.value) return; const days = Math.ceil((new Date(dt.value+"T00:00:00") - new Date().setHours(0,0,0,0))/86400000); o.textContent = days >= 0 ? `Còn ${days} ngày` : `Đã qua ${Math.abs(days)} ngày`; };
+      } else if (id === 6){
+        h("6. Đồng hồ bấm giờ & lap", `<div class="row"><button class="primary" id="start">Start/Stop</button><button id="lap">Lap</button><button id="reset">Reset</button></div><div class="out" id="disp">00:00.0</div><div class="out" id="laps" style="margin-top:8px"></div>`);
+        let run=false, t0=0, acc=0, laps=[];
+        const renderT = () => { const ms = acc + (run ? performance.now()-t0 : 0); disp.textContent = `${String(Math.floor(ms/60000)).padStart(2,"0")}:${((ms%60000)/1000).toFixed(1).padStart(4,"0")}`; };
+        start.onclick = () => { if(!run){ t0=performance.now(); run=true; lapTimer=setInterval(renderT,100); } else { acc+=performance.now()-t0; run=false; clearInterval(lapTimer); renderT(); } };
+        lap.onclick = () => { laps.unshift(`#${laps.length+1}: ${disp.textContent}`); lapsEl.textContent = laps.join("\n"); };
+        const lapsEl = document.getElementById("laps");
+        reset.onclick = () => { clearInterval(lapTimer); run=false; acc=0; laps=[]; renderT(); lapsEl.textContent=""; };
+      } else if (id === 7){
+        h("7. Tạo mật khẩu / mã PIN", `<div class="row"><input id="len" type="number" value="14" min="4" max="64"><button class="primary" id="go">Tạo</button></div><div class="out" id="o">-</div>`);
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*";
+        const gen = () => { const n=Math.max(4,Math.min(64,+len.value||12)); o.textContent = Array.from({length:n},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
+        go.onclick = gen; gen();
+      } else if (id === 8){
+        h("8. Đếm từ, ký tự, dòng & thời gian đọc", `<textarea id="t" placeholder="Dán văn bản..."></textarea><div class="out" id="o" style="margin-top:8px">0 từ • 0 ký tự • ~0 phút đọc</div>`);
+        t.oninput = () => { const s=t.value, words=s.trim()?s.trim().split(/\s+/).length:0, lines=s?s.split("\n").length:0; o.textContent = `${words} từ • ${s.length} ký tự • ${lines} dòng • ~${Math.max(1,Math.ceil(words/200))} phút đọc`; };
+      } else if (id === 9){
+        h("9. Xóa dòng trùng & sắp xếp A-Z", `<textarea id="t" placeholder="Mỗi dòng 1 mục..."></textarea><div class="row" style="margin-top:8px"><button class="primary" id="go">Lọc & Sort</button></div><div class="out" id="o">-</div>`);
+        go.onclick = () => { const arr = [...new Set(t.value.split("\n").map(x=>x.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"vi")); o.textContent = arr.join("\n") || "Trống"; };
+      } else if (id === 10){
+        h("10. Tạo mã dữ liệu dạng lưới (SVG nội bộ)", `<div class="row"><input id="v" value="https://pid4ngwww-art.github.io/tthn-qd4/index.html"><button class="primary" id="go">Vẽ</button></div><div class="qr-box" id="box"></div>`);
+        const draw = () => {
+          const str = v.value || "TTHN-QD4"; let hash = 2166136261;
+          for (let i=0;i<str.length;i++){ hash ^= str.charCodeAt(i); hash = Math.imul(hash, 16777619); }
+          const N = 15; let rects = "";
+          for (let r=0;r<N;r++) for (let c=0;c<N;c++){
+            const bit = ((hash >>> ((r*N+c)%31)) ^ (r*7+c*13)) & 1;
+            if (bit) rects += `<rect x="${c*10+10}" y="${r*10+10}" width="10" height="10" fill="#111827"/>`;
+          }
+          box.innerHTML = `<svg width="${N*10+20}" height="${N*10+20}" style="background:#fff;border:1px solid #e2e6ee;border-radius:10px">${rects}</svg>`;
+        };
+        go.onclick = draw; draw();
+      } else if (id === 11){
+        h("11. Chuyển đổi bảng mã chữ", `<textarea id="t" placeholder="Nhập chữ..."></textarea><div class="row" style="margin-top:8px"><button id="u">HOA</button><button id="l">thường</button><button id="rev">Đảo ngược</button></div><div class="out" id="o">-</div>`);
+        u.onclick = () => o.textContent = t.value.toUpperCase();
+        l.onclick = () => o.textContent = t.value.toLowerCase();
+        rev.onclick = () => o.textContent = [...t.value].reverse().join("");
+      } else if (id === 12){
+        h("12. Phối màu & độ tương phản", `<div class="row"><label>Chữ <input id="fg" type="color" value="#111827"></label><label>Nền <input id="bg" type="color" value="#f4f5f9"></label></div><div class="swatch" id="sw">Mẫu chữ xem trước</div><div class="out" id="o" style="margin-top:8px"></div>`);
+        const lum = hex => [0,2,4].map(i=>parseInt(hex.slice(1+i,3+i),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4).reduce((a,b,i)=>a+b*[.2126,.7152,.0722][i],0);
+        const upd = () => { sw.style.color=fg.value; sw.style.background=bg.value; const r=(Math.max(lum(fg.value),lum(bg.value))+.05)/(Math.min(lum(fg.value),lum(bg.value))+.05); o.textContent = `Tỉ lệ tương phản: ${r.toFixed(2)}:1`; };
+        fg.oninput = bg.oninput = upd; upd();
+      } else if (id === 13){
+        h("13. Kích thước ảnh theo DPI", `<div class="row"><input id="cmW" type="number" value="10" placeholder="Rộng cm"><input id="cmH" type="number" value="15" placeholder="Cao cm"><input id="dpi" type="number" value="300"><button class="primary" id="go">Tính px</button></div><div class="out" id="o">-</div>`);
+        const calc = () => o.textContent = `${Math.round(+cmW.value/2.54*+dpi.value)} x ${Math.round(+cmH.value/2.54*+dpi.value)} px`;
+        go.onclick = calc; calc();
+      } else if (id === 14){
+        h("14. Bo góc & viền CSS", `<div class="row"><input id="rad" type="range" min="0" max="60" value="18"><span id="rv">18px</span></div><div class="preview-box" id="pv">Khung xem trước</div><div class="out" id="o" style="margin-top:8px"></div>`);
+        const upd = () => { rv.textContent=rad.value+"px"; pv.style.borderRadius=rad.value+"px"; o.textContent=`border-radius: ${rad.value}px;`; };
+        rad.oninput = upd; upd();
+      } else if (id === 15){
+        h("15. Nước uống khuyến nghị", `<div class="row"><input id="kg" type="number" value="60" placeholder="Cân nặng kg"><button class="primary" id="go">Tính</button></div><div class="out" id="o">-</div>`);
+        const calc = () => o.textContent = `Khoảng ${((+kg.value||60)*35/1000).toFixed(2)} lít/ngày`;
+        go.onclick = calc; calc();
+      } else if (id === 16){
+        h("16. Múi giờ nhanh (từ UTC+7)", `<div class="row"><input id="hr" type="number" min="0" max="23" value="12"><button class="primary" id="go">Xem</button></div><div class="out" id="o">-</div>`);
+        const calc = () => { const h7=(+hr.value||0)%24; o.textContent = `VN (UTC+7): ${h7}h • Tokyo (UTC+9): ${(h7+2)%24}h • London (UTC+0): ${(h7+17)%24}h • NY (UTC-5): ${(h7+12)%24}h`; };
+        go.onclick = calc; calc();
+      } else if (id === 17){
+        h("17. Thời gian sạc ước lượng", `<div class="row"><input id="mah" type="number" value="5000" placeholder="mAh"><input id="w" type="number" value="33" placeholder="Công suất W"><button class="primary" id="go">Tính</button></div><div class="out" id="o">-</div>`);
+        const calc = () => { const wh=(+mah.value*3.7)/1000; o.textContent = `~${((wh/(+w.value||1))*1.25).toFixed(1)} giờ (0–100%, tính hao phí)`; };
+        go.onclick = calc; calc();
+      } else if (id === 18){
+        h("18. Độ dài tiêu đề / mô tả ngắn", `<input id="s" style="width:100%" placeholder="Nhập tiêu đề..."><div class="out" id="o" style="margin-top:8px">0 ký tự</div>`);
+        s.oninput = () => { const n=s.value.length; o.textContent = `${n} ký tự • ${n<=60?"Gọn cho tiêu đề":"Hơi dài"}`; };
+      } else if (id === 19){
+        h("19. Tên nhân vật / biệt danh ngẫu nhiên", `<div class="row"><button class="primary" id="go">Sinh tên</button></div><div class="out" id="o">-</div>`);
+        const p=["Kuro","Ren","Sora","Vex","Nova","Kaito","Ash","Zed"], s=["影","刃","風","星","狼","龙","焰","零"];
+        const gen = () => o.textContent = `${p[Math.floor(Math.random()*p.length)]} ${s[Math.floor(Math.random()*s.length)]}`;
+        go.onclick = gen; gen();
+      } else if (id === 20){
+        h("20. Tỉ lệ pha trộn", `<div class="row"><input id="base" type="number" value="100" placeholder="Phần A"><input id="rA" type="number" value="1"><input id="rB" type="number" value="4"><button class="primary" id="go">Tính</button></div><div class="out" id="o">-</div>`);
+        const calc = () => o.textContent = `A: ${+base.value} • B: ${((+base.value||0)*(+rB.value||0)/Math.max(1,+rA.value||1)).toFixed(1)}`;
+        go.onclick = calc; calc();
+      }
+    }
+
+    filterEl.oninput = renderTabs;
+    openTool(1);
+  </script>
+</body>
+</html>
